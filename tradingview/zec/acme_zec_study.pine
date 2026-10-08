@@ -1,0 +1,92 @@
+//@version=6
+indicator("Acme ZEC Regime Study · Research", overlay = true, max_labels_count = 100)
+
+// Research-only chart study. It creates no strategy orders and does not place trades.
+// Intended chart: Binance USDⓈ-M ZECUSDT perpetual, standard candles.
+int emaFastLength = input.int(8, "Fast EMA", minval = 1)
+int emaMidLength = input.int(21, "Middle EMA", minval = 1)
+int emaSlowLength = input.int(55, "Trend EMA", minval = 2)
+int adxLength = input.int(14, "ADX length", minval = 2)
+float minTrendAdx = input.float(25.0, "Trend regime ADX", minval = 1)
+float maxRangeAdx = input.float(20.0, "Range regime ADX", minval = 1)
+int breakoutLength = input.int(20, "Breakout lookback", minval = 2)
+float minAtrExpansion = input.float(1.25, "Minimum ATR expansion", minval = 0.1, step = 0.05)
+float minVolumeExpansion = input.float(1.10, "Minimum volume expansion", minval = 0.1, step = 0.05)
+int atrLength = input.int(14, "ATR length", minval = 1)
+int volumeLength = input.int(20, "Volume average length", minval = 2)
+int supertrendLength = input.int(10, "Supertrend ATR length", minval = 1)
+float supertrendFactor = input.float(3.0, "Supertrend factor", minval = 0.1, step = 0.1)
+
+float ema8 = ta.ema(close, emaFastLength)
+float ema21 = ta.ema(close, emaMidLength)
+float ema55 = ta.ema(close, emaSlowLength)
+float atr = ta.atr(atrLength)
+float atrRatio = atr / ta.sma(atr, 20)
+float volumeAverage = ta.sma(volume, volumeLength)
+float volumeRatio = volumeAverage > 0 ? volume / volumeAverage : na
+[plusDi, minusDi, adx] = ta.dmi(adxLength, adxLength)
+[macdLine, macdSignal, macdHist] = ta.macd(close, 12, 26, 9)
+[supertrendLine, supertrendDirection] = ta.supertrend(supertrendFactor, supertrendLength)
+[bbBasis, bbUpper, bbLower] = ta.bb(close, 20, 2.0)
+float rsi = ta.rsi(close, 14)
+
+bool isFiveMinute = timeframe.period == "5"
+bool isFifteenMinute = timeframe.period == "15"
+bool isShortTimeframe = isFiveMinute or isFifteenMinute
+bool isTrendTimeframe = timeframe.period == "60" or timeframe.period == "240"
+bool supportedTimeframe = isShortTimeframe or isTrendTimeframe
+string confirmationTimeframe = isFiveMinute ? "60" : isFifteenMinute ? "240" : timeframe.period
+
+// Only the previous, completed confirmation-timeframe EMAs are used.
+[confirmedEma8, confirmedEma21, confirmedEma55] = request.security(
+     syminfo.tickerid,
+     confirmationTimeframe,
+     [ta.ema(close, emaFastLength)[1], ta.ema(close, emaMidLength)[1], ta.ema(close, emaSlowLength)[1]],
+     gaps = barmerge.gaps_off,
+     lookahead = barmerge.lookahead_on)
+bool higherTimeframeBull = confirmedEma8 > confirmedEma21 and confirmedEma21 > confirmedEma55
+bool higherTimeframeBear = confirmedEma8 < confirmedEma21 and confirmedEma21 < confirmedEma55
+bool higherTimeframeAllowsLong = not higherTimeframeBear
+bool higherTimeframeAllowsShort = not higherTimeframeBull
+
+float previousRangeHigh = ta.highest(high[1], breakoutLength)
+float previousRangeLow = ta.lowest(low[1], breakoutLength)
+bool supertrendBull = supertrendDirection < 0
+bool supertrendBear = supertrendDirection > 0
+
+bool breakoutLong = isShortTimeframe and
+     atrRatio >= minAtrExpansion and volumeRatio >= minVolumeExpansion and
+     close > previousRangeHigh and close > ema21 and supertrendBull and higherTimeframeAllowsLong
+bool breakoutShort = isShortTimeframe and
+     atrRatio >= minAtrExpansion and volumeRatio >= minVolumeExpansion and
+     close < previousRangeLow and close < ema21 and supertrendBear and higherTimeframeAllowsShort
+
+bool trendLong = isTrendTimeframe and adx >= minTrendAdx and
+     ema8 > ema21 and ema21 > ema55 and macdHist > 0 and close > ema8 and supertrendBull
+bool trendShort = isTrendTimeframe and adx >= minTrendAdx and
+     ema8 < ema21 and ema21 < ema55 and macdHist < 0 and close < ema8 and supertrendBear
+bool rangeLong = isTrendTimeframe and adx <= maxRangeAdx and close <= bbLower and rsi < 30
+bool rangeShort = isTrendTimeframe and adx <= maxRangeAdx and close >= bbUpper and rsi > 70
+
+bool longSetup = supportedTimeframe and (breakoutLong or trendLong or rangeLong)
+bool shortSetup = supportedTimeframe and (breakoutShort or trendShort or rangeShort)
+bool confirmedLong = longSetup and barstate.isconfirmed
+bool confirmedShort = shortSetup and barstate.isconfirmed
+
+plot(ema8, "EMA 8", color = color.new(color.aqua, 0))
+plot(ema21, "EMA 21", color = color.new(color.orange, 0))
+plot(ema55, "EMA 55", color = color.new(color.fuchsia, 0), linewidth = 2)
+plot(isTrendTimeframe ? bbUpper : na, "Range band high", color = color.new(color.gray, 65))
+plot(isTrendTimeframe ? bbLower : na, "Range band low", color = color.new(color.gray, 65))
+plot(supertrendBull ? supertrendLine : na, "Supertrend up", color = color.new(color.green, 35), style = plot.style_linebr)
+plot(supertrendBear ? supertrendLine : na, "Supertrend down", color = color.new(color.red, 35), style = plot.style_linebr)
+plotshape(confirmedLong, "Confirmed long-side scenario", shape.triangleup, location.belowbar, color.new(color.lime, 0), text = "LONG?", textcolor = color.black, size = size.tiny)
+plotshape(confirmedShort, "Confirmed short-side scenario", shape.triangledown, location.abovebar, color.new(color.red, 0), text = "SHORT?", textcolor = color.white, size = size.tiny)
+
+alertcondition(confirmedLong, "ZEC long-side study condition", "ZEC long-side study condition on {{exchange}}:{{ticker}} · {{interval}} · close {{close}}. Research only; not an order.")
+alertcondition(confirmedShort, "ZEC short-side study condition", "ZEC short-side study condition on {{exchange}}:{{ticker}} · {{interval}} · close {{close}}. Research only; not an order.")
+
+var table status = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string tfStatus = supportedTimeframe ? "Research rules enabled · " + timeframe.period : "No ZEC rules on " + timeframe.period + " · use 5, 15, 60, or 240"
+    table.cell(status, 0, 0, "ZEC STUDY · NO ORDERS\n" + tfStatus + "\nConfirm Binance ZECUSDT.P feed", text_color = color.white, bgcolor = color.new(color.black, 20), text_size = size.tiny)

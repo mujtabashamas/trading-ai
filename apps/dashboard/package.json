@@ -1,0 +1,23 @@
+{
+  "name": "trading-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "NEXT_DIST_DIR=.next-production next build",
+    "start": "NEXT_DIST_DIR=.next-production next start",
+    "test:reports": "node --test tests/mt5-bot-report.test.mjs",
+    "test:e2e": "node tests/dashboard-e2e.mjs",
+    "test": "npm run test:reports && npm run test:e2e"
+  },
+  "dependencies": {
+    "mongodb": "^6.12.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

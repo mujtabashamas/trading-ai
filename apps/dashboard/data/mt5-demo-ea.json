@@ -1,0 +1,60 @@
+{
+  "status": "demo smoke test only",
+  "warning": "Short, overlapping broker-demo windows and zero-cost results do not validate either EA or support live use.",
+  "results": {
+    "GOLD": {
+      "instrument": "GOLD",
+      "product": "Vantage Markets demo XAUUSD CFD",
+      "timeframe": "15m",
+      "bars": 5000,
+      "from": "2026-07-13T10:30:00+00:00",
+      "to": "2026-09-25T20:45:00+00:00",
+      "method": "Completed-bar signal; next-bar-open entry; 1.5 ATR stop; 2R target; stop-first same-bar resolution; one position at a time; no costs.",
+      "training": {
+        "trades": 99,
+        "win_rate_pct": 39.4,
+        "expectancy_r": 0.182,
+        "net_r": 18.0
+      },
+      "holdout": {
+        "trades": 48,
+        "win_rate_pct": 27.1,
+        "expectancy_r": -0.188,
+        "net_r": -9.0
+      },
+      "all": {
+        "trades": 147,
+        "win_rate_pct": 35.4,
+        "expectancy_r": 0.061,
+        "net_r": 9.0
+      }
+    },
+    "ZEC": {
+      "instrument": "ZEC",
+      "product": "Vantage Markets demo ZECUSD CFD",
+      "timeframe": "15m",
+      "bars": 5000,
+      "from": "2026-08-05T18:00:00+00:00",
+      "to": "2026-09-26T20:45:00+00:00",
+      "method": "Completed-bar signal; next-bar-open entry; 1.5 ATR stop; 2R target; stop-first same-bar resolution; one position at a time; no costs.",
+      "training": {
+        "trades": 57,
+        "win_rate_pct": 33.3,
+        "expectancy_r": 0.0,
+        "net_r": 0.0
+      },
+      "holdout": {
+        "trades": 28,
+        "win_rate_pct": 39.3,
+        "expectancy_r": 0.179,
+        "net_r": 5.0
+      },
+      "all": {
+        "trades": 85,
+        "win_rate_pct": 35.3,
+        "expectancy_r": 0.059,
+        "net_r": 5.0
+      }
+    }
+  }
+}

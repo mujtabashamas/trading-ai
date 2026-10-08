@@ -1,0 +1,6 @@
+requests
+pandas
+numpy
+schedule
+python-dotenv
+pymongo[srv]

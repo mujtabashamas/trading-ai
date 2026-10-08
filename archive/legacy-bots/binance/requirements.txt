@@ -1,0 +1,7 @@
+requests
+pandas
+ta
+tabulate
+python-dotenv
+numpy
+pymongo[srv]

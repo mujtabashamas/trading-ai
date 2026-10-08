@@ -1,0 +1,4 @@
+pymongo>=4.0
+certifi
+requests
+python-dotenv

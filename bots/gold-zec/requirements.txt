@@ -1,0 +1,8 @@
+requests
+pandas
+ta
+numpy
+pymongo[srv]
+python-dotenv
+yfinance
+schedule

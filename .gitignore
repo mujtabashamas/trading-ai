@@ -1,0 +1,48 @@
+# Secrets / local credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+secrets/
+
+# Dependencies / virtualenvs
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build / runtime artifacts
+.next/
+.next-production/
+.vercel/
+.turbo/
+dist/
+build/
+*.tsbuildinfo
+apps/dashboard/.data/
+local-data/
+backtest-results/
+
+# Installers / downloads / logs
+*.exe
+wget-log*
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Claude Code local state
+.claude/
+
+# Tooling state
+.omc/
+*.pid

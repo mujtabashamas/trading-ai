@@ -1,0 +1,6 @@
+requests
+pandas
+ta
+tabulate
+pymongo
+python-dotenv
