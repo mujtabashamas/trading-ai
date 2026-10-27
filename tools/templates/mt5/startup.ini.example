@@ -1,0 +1,22 @@
+; MetaTrader 5 startup config. Copy to the MT5 install folder as startup.ini and fill in your demo account.
+; Launch: terminal64.exe /config:"C:\Program Files\MetaTrader 5\startup.ini"
+; Remove the Password line after the first successful login: MT5 stores the account itself.
+[Common]
+Login=<DEMO_LOGIN>
+Password=<DEMO_PASSWORD>
+Server=VantageMarkets-Demo
+KeepPrivate=1
+NewsEnable=0
+[Experts]
+AllowLiveTrading=1
+AllowDllImport=0
+Enabled=1
+Account=0
+Profile=0
+WebRequest=1
+WebRequestUrl=http://127.0.0.1:3000
+[StartUp]
+Expert=AcmeQuoteBridge
+ExpertParameters=AcmeQuoteBridge.set
+Symbol=XAUUSD
+Period=M1

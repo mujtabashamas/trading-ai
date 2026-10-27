@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__tradingview__ui_click",
+      "mcp__tradingview__ui_keyboard",
+      "mcp__tradingview__ui_type_text",
+      "mcp__tradingview__ui_mouse_click",
+      "mcp__tradingview__ui_evaluate",
+      "mcp__tradingview__ui_hover",
+      "mcp__tradingview__batch_run",
+      "mcp__tradingview__replay_trade",
+      "mcp__tradingview__tv_launch",
+      "mcp__tradingview__tv_update",
+      "mcp__tradingview__alert_delete"
+    ]
+  }
+}

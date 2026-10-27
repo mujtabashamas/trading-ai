@@ -1,0 +1,6 @@
+BridgeURL=http://127.0.0.1:3000/api/mt5/ingest
+BridgeToken=<MT5_BRIDGE_TOKEN from apps/dashboard/.env.local>
+HistoryBars=2000
+NativeHistoryBars=5000
+UpdateSeconds=1
+ServerUtcOffsetHours=3
