@@ -39,11 +39,10 @@ Keep the one-click Buy/Sell buttons off (gear, Trading) and the broker disconnec
 
 ## 5. TradingView MCP (optional, lets Claude read the charts)
 This is an unofficial community project (`tradesdontlie/tradingview-mcp`, MIT). It may conflict with TradingView's terms of use and relies on undocumented internals.
-1. Clone it outside this repo, read the code, then `npm install --ignore-scripts`.
-2. Quit TradingView and launch it with the debug port 9222 using the project's `launch_tv_debug_*` script.
-3. `claude mcp add tradingview --scope local -- node <path>/src/server.js`
-4. Copy `tools/templates/claude/settings.local.json.example` to `.claude/settings.local.json`. It blocks the click, keyboard and script tools so Claude cannot reach an order button.
-5. Close TradingView and relaunch it normally when finished, so the debug port is closed.
+- macOS/Linux: run `tools/tradingview/setup.sh`. It installs the reviewed commit (`c05b8f5`) with install scripts disabled, registers the MCP for this project, and copies the deny rules from `tools/templates/claude/settings.local.json.example` (blocks click, keyboard and script tools).
+- Windows: do the same steps by hand and launch TradingView with the project's `launch_tv_debug.bat`.
+- Then quit TradingView, launch it with the debug port 9222, restart Claude Code, and check `/mcp`. Close TradingView and reopen it normally when finished.
+- What was built in TradingView is recorded in `docs/tradingview-state.md`.
 
 ## Safety notes
 - Everything automated here is demo only. Never attach the demo EA to a live account.
