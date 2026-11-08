@@ -46,3 +46,10 @@ Thumbs.db
 # Tooling state
 .omc/
 *.pid
+
+# Downloaded videos (too large for git)
+learning/youtube/**/*.mp4
+learning/youtube/**/*.webm
+learning/youtube/**/*.mkv
+learning/youtube/**/*.m4a
+learning/youtube/**/*.mp3
