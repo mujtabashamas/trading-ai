@@ -124,6 +124,9 @@ def assess(trades, now, a):
             caution.append(f"{streak} loss in a row; one more stops the day.")
         if open_trades:
             caution.append(f"{len(open_trades)} trade(s) still open in the journal.")
+        future = [t for t in todays if t["when"] > now]
+        if future:
+            caution.append(f"{len(future)} journal row(s) are dated after now (UTC). Check the times in the journal; a timezone mistake would hide trades.")
 
     state = "STOP" if stop else ("CAUTION" if caution else "GO")
     loss_budget_left = max(0.0, round(a.stop_loss + min(pnl, 0.0), 2))

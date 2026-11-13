@@ -126,6 +126,19 @@ class RiskCheck(unittest.TestCase):
         self.assertEqual(out["sizing"]["lot"], 0.10)
         self.assertTrue(out["sizing"]["capped_by_max_lot"])
 
+    def test_future_dated_row_is_flagged_not_ignored(self):
+        out = run([("13:00", -5)], now="2026-11-13T12:00:00")  # row is an hour after "now"
+        self.assertEqual(out["trades_today"], 1)
+        self.assertEqual(out["state"], "CAUTION")
+        self.assertTrue(any("dated after now" in r for r in out["reasons"]))
+
+    def test_sample_journal_two_losses_stop_the_day(self):
+        sample = Path(__file__).resolve().parents[1] / "workspace" / "sample-journal.csv"
+        a = rc.parse_args(["--journal", str(sample), "--now", "2026-11-03T12:00:00"])
+        out = rc.assess(rc.read_trades(sample, 0), datetime(2026, 11, 3, 12, 0, tzinfo=timezone.utc), a)
+        self.assertEqual(out["consecutive_losses"], 2)
+        self.assertEqual(out["state"], "STOP")
+
 
 if __name__ == "__main__":
     unittest.main()

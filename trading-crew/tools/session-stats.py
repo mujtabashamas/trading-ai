@@ -5,7 +5,7 @@ Usage: python3 -I trading-crew/tools/session-stats.py candles.json [utc_offset_h
 
 Input: a JSON list of candles {time (unix seconds), open, high, low, close, volume}.
 Prints, for each UTC hour: number of candles, average high-low range, average absolute
-open-to-close move, and the local hour for the given offset (default 5 = Pakistan time).
+open-to-close move, and the local hour for the given offset from UTC (default 0).
 Descriptive only: it says when gold moved, not what it will do next.
 """
 import json
@@ -30,7 +30,7 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     candles = json.load(open(sys.argv[1]))
-    offset = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+    offset = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     stats = hourly_stats(candles)
     days = len({datetime.fromtimestamp(c["time"], tz=timezone.utc).date() for c in candles})
     print(f"{len(candles)} candles over {days} days")

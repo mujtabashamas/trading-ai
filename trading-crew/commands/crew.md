@@ -1,10 +1,10 @@
 ---
-description: Run the Trading Desk Crew on gold. Modes: morning, check, close, full (default full). Example: /crew morning
+description: Run the Trading Desk Crew on your chart. Modes: morning, check, close, full (default full). Example: /crew morning
 ---
 
 Run the Trading Desk Crew. Follow `trading-crew/README.md` and `trading-crew/profile/trader-profile.md`. Mode and notes: $ARGUMENTS (no mode = full).
 
-You are the desk head: you run the stages in order, show a one-line status between them (for example "Scout done, Sentinel working, Warden waiting"), pass each stage's output to the next, and stop to ask the trader before anything that changes their chart or alerts in a way they did not ask for. No agent places a trade. Gold only.
+You are the desk head: you run the stages in order, show a one-line status between them (for example "Scout done, Sentinel working, Warden waiting"), pass each stage's output to the next, and stop to ask the trader before anything that changes their chart or alerts in a way they did not ask for. No agent places a trade. Work only on the instrument in the trader profile.
 
 **morning**: start of the trading day.
 1. Scout (agent `scout`): top-down analysis, redraw lines, save the setup note.
