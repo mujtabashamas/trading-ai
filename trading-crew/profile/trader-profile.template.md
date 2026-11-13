@@ -18,6 +18,9 @@ Copy this file to `trader-profile.md` and fill it in. Every agent reads `trader-
 - Stop the day at +<dollars>
 - Stop the day at -<dollars>
 
+## Limits Marshal uses
+List each value here once; Marshal passes them to `tools/risk-check.py`: trades a day, stop at profit, stop at loss, losses in a row that stop the day, cool-down minutes after a loss, risk per trade, lot cap, dollars per point per lot, smallest lot and step, and your timezone offset from UTC.
+
 ## Position sizing for your instrument
 - Dollar value of one point per lot: <value>. Lot = dollars at risk / (stop in points x value per point).
 

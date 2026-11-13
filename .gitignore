@@ -53,3 +53,9 @@ learning/youtube/**/*.webm
 learning/youtube/**/*.mkv
 learning/youtube/**/*.m4a
 learning/youtube/**/*.mp3
+
+# Trading crew runtime output
+trading-crew/workspace/risk-state.md
+trading-crew/workspace/data/*.json
+trading-crew/workspace/setups/*.md
+trading-crew/workspace/daily/*.md
