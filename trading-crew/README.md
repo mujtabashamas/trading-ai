@@ -1,6 +1,6 @@
 # Trading Crew
 
-Four Claude Code agents that work on your TradingView Desktop chart, modelled on the Freelance Crew structure (named agents, shared knowledge, a profile folder, a workspace folder, a "full crew" run, typed confirmation before anything leaves the machine).
+Five Claude Code agents that work on your TradingView Desktop chart, modelled on the Freelance Crew structure (named agents, shared knowledge, a profile folder, a workspace folder, a "full crew" run, typed confirmation before anything leaves the machine).
 
 | Agent | Job | Writes to |
 |---|---|---|
@@ -8,12 +8,13 @@ Four Claude Code agents that work on your TradingView Desktop chart, modelled on
 | **Sentinel** | Creates, checks and cleans price alerts, keeps the alert log | TradingView alerts, `docs/alerts-log.csv` |
 | **Warden** | Red-teams a trade you are thinking of taking: stop size, lot, daily limits, verdict Take / Maybe / Skip | nothing (read only) |
 | **Mentor** | Journal and review: trade history patterns, weekly report | `trading-crew/workspace/` |
+| **Quant** | Measures claims: session hours, ranges, how often alert touches hold. Always states the sample size | `trading-crew/workspace/data/`, notes in `workspace/setups/` |
 
 Claude Code reads the agents from `.claude/agents/`; this folder keeps the versioned copies plus the rules and data they share.
 
 ## Folders
 - `profile/trader-profile.md` : your rules (instrument, timeframe, risk, daily limits). Agents read this first. Edit it when your rules change.
-- `knowledge/` : pointers to `learning/knowledge-base/` (Source Channel notes, trader playbook, account analysis, touch-vs-close test). Not copied, so there is one source.
+- `knowledge/` : pointers to your own method notes in `learning/knowledge-base/` (playbook, account analysis, tests), if you keep them. Optional; the agents work from the profile alone when they are missing.
 - `workspace/` : `journal.csv` (one row per trade you tell Mentor about), `daily/` (end-of-day notes), `setups/` (Scout's saved analyses).
 - `agents/` : `scout.md`, `sentinel.md`, `warden.md`, `mentor.md` (the versioned copies; `install.sh` puts them in `.claude/agents/`, which is gitignored).
 - `commands/crew.md` : the "full crew" run, installed as `/crew`.
@@ -23,7 +24,7 @@ Claude Code reads the agents from `.claude/agents/`; this folder keeps the versi
 - "Sentinel, new alerts" : refreshes alerts around the lines and logs them.
 - "Warden, I want to sell at 3912" : gives the verdict with stop, lot and risk. You place the trade.
 - "Mentor, log my trade" / "Mentor, weekly review".
-- `/crew` : Scout, then Sentinel, then Warden (if you name a trade), then Mentor's note.
+- `/crew morning` (Scout, Sentinel, Mentor), `/crew check` (what fired, are lines still valid, Warden if you name a trade), `/crew close` (journal, day note, clean-up), `/crew` or `/crew full` (morning then check). The command acts as the desk head and shows a status line between stages.
 
 ## The MCP and TradingView-only access
 - The crew uses its own server, **trading-crew-mcp** (https://github.com/your-username/trading-crew-mcp, written from scratch, 19 tools). It is registered for this project as `trading-crew` in `.mcp.json`, so the tools are named `mcp__trading-crew__*`.
@@ -36,7 +37,7 @@ Claude Code reads the agents from `.claude/agents/`; this folder keeps the versi
 ## Rules that apply to every agent
 1. **No agent ever places, modifies or closes a trade.** No clicking in the order panel. You decide and you click.
 2. **Gold (XAUUSD) only** until the TradingView account reaches $1,000. Any request for lines or alerts on another instrument gets the warning and nothing is created.
-3. **Named layouts.** Gold work happens on the "Gold Vantage 1M" layout (chart id CHARTID). Never change the symbol on the open chart. Restore the timeframe you changed.
+3. **Named layouts.** Work happens on the layout named in `profile/trader-profile.md`. Never change the symbol on the open chart. Restore the timeframe you changed.
 4. **M15 is the entry timeframe.** Higher timeframes give direction only.
 5. **Alerts fire on a touch, not a candle close.** Every alert message says what the M15 close must do before a trade is valid.
 6. **Report what happened.** If a tool fails, say so. No invented prices, news or results. News with no dated source is "not found".
