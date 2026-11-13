@@ -18,61 +18,50 @@ Logs your trades into the journal, writes the end-of-day note against your limit
 - It cannot know about trades you do not tell it about.
 
 ## Example (from a real test run)
-> **Logging a trade.** I typed: sold 0.02 at 3946, stopped at 3954 for -17, about 15 minutes ago. Same clean install and journal as above. Edits: file paths and the local timezone removed; nothing else changed.
+> **Logging a trade.** I typed: sold 0.02 at 3946, stopped at 3954 for -17, about 15 minutes ago. Same clean install and journal. Edits: file paths removed, and a note about a mismatch between the conversation's date and the clock (a test artifact) removed; nothing else changed.
 
-> The mentor logged your trade, but it needs a check from you because `risk-state.md` already had a 19:39 trade.
+> The mentor logged your trade as the last row of `trading-crew/workspace/journal.csv`.
 >
-> **Logged:** Sell XAUUSD 0.02 lots, entry 3946, stopped at 3954, result -17, setup bounce rejection.
-> - **Date:** The row is dated 2026-11-13, not 11-14. Journal times are UTC, and your local time is 19:57 UTC on the 13th.
-> - **Time:** I put 19:42 UTC, which is about 15 minutes before now. That is the exit time. Your entry time is unknown.
-> - **Planned risk:** $16 (8 points × 0.02 lots × $100). Your reported -17 is $1 more, probably spread, slippage or commission. The cause is unknown and the row says so.
-> - **Blank fields:** Target, alert id, Warden verdict and followed-plan are empty because I didn't have them.
+> - **Trade:** Sell 0.02 lots, entry 3946, stopped at 3954, result -17, setup bounce rejection.
+> - **Time:** 19:52 on 2026-11-13. The system clock read 20:07 UTC on 11-13, so I used 15 minutes before that. You may have meant 11-14, so check the date. 19:52 is the close time. I don't have your entry time.
+> - **Planned risk:** 16 (8 points × 0.02 lots × $100 per point).
+> - **Result:** The stop distance works out to -16, but you gave -17. I logged -17 as you stated it. The extra $1 could be slippage or spread.
+> - **Blank fields:** Target, followed-plan, alert id and Warden verdict.
 >
-> **Day status:** Three trades today were +30, -16 and -17, so the day is at -3. Your last two trades were both losses, which hits your 2-losses-in-a-row rule. `risk-state.md` says STOP, so no more trades today under your own rules.
->
-> **Pattern:** All three were bounce rejection sells. Two of them, at 3950 and 3946, were near the same level.
->
-> **Please check:** `risk-state.md` shows this trade at 19:39, and the journal row says 19:42. If you tell me your real entry and exit times, I'll have the row corrected.
->
-> The file is `trading-crew/workspace/journal.csv`. Bash was denied, so the row was added with the file editor. The agent did not write a daily note or a weekly review.
+> Two things to check:
+> - **Cool-down:** The row before this one is a 17:47 stop-out. If you entered this trade within 15 minutes of that loss closing, it falls inside your cool-down. Send me both times if you want that checked.
+> - **Day so far:** There are 3 trades on 11-13, net -3 (+30, -16, -17).
 
-> **Weekly review** on the same journal (invented trades). Edits: file paths and the local timezone removed; nothing else changed.
+> **Weekly review** on the same journal (invented trades). Edits: file paths removed, and a note about a mismatch between the conversation's date and the clock (a test artifact) removed; nothing else changed.
 
-> **Weekly review, 2026-11-14**
+> The mentor's weekly review is done. The journal holds 15 closed trades, net **+73.00 USD**.
 >
-> The mentor agent reviewed `trading-crew/workspace/journal.csv`, which has 15 closed trades. The counts are small, so treat everything below as a pointer, not a finding.
+> **Window:** the system clock reads 2026-11-13, not 11-14. The journal has no trades from 11-06 to 11-12, so the past week holds only 3 trades, all on 11-13. The other 12 are from 11-02 to 11-05.
 >
-> **This week (Nov 9 to 13)**
-> - Only Nov 13 has trades. There were 3 Sells with a net of -3.00 (1 win, 2 losses).
-> - The journal has no entries for Nov 6 to 12. If you traded those days, they are unlogged.
-> - Nov 13 ran +30, -16, -17. The second loss in a row triggered the stop-the-day rule, and `risk-state.md` shows STOP. You took no trade after it.
-> - Nov 13 has some data problems:
->   - The first two trades have identical entry, stop and target (3950 / 3958 / 3934). Please check they are two real trades and not a duplicate.
->   - The third trade (19:39) has an approximate time, no target, no planned risk and no followed-plan value.
->   - Its -17 result is $1 off the -16 you would expect from 8 points × 0.02 lots, and the gap is unexplained.
+> **Results (15 trades)**
+> - **Win rate:** 7 wins and 8 losses (46.7%). The average win is +30.86 and the average loss is -17.88, so break-even is 36.7%.
+> - **By lot size:** 0.02 lots had 14 trades and +97. The single 0.03-lot trade lost 24.
+> - **Daily results:** 11-02 +44, 11-03 -2, 11-04 -6, 11-05 +40, 11-13 -3.
+> - **After a win or a loss:** no visible difference, and 15 trades is too few to tell.
 >
-> **All logged trades (Nov 2 to 13)**
-> - Net is +73.00 over 15 trades: 7 wins and 8 losses, a 46.7% win rate.
-> - The average win is +30.86 and the average loss is -17.88. The break-even win rate at that size is 36.7%.
-> - The five trading days came to +44, -2, -6, +40 and -3, with 3 trades each.
-> - 0.02 lots made +97 over 14 trades. The one 0.03 trade lost 24.
-> - The next trade after a loss averaged +2.71, and after a win +3.14. I see no sign of tilt.
+> **11-13 (3 trades):**
+> - **Results:** +30, then -16, then -17, for -3 net. All three were Sells on "bounce rejection".
+> - **Gaps in the third trade:** it has no target and no followed-plan value. Its 19:52 time and its result were reported by you, so they are unconfirmed.
+> - **Marshal state:** STOP, because of 2 losses in a row.
 >
 > **Rule adherence**
-> - No day went past 3 trades (limit 5), and none came near +200 or -100. The worst day was -6.
-> - The 0.10 lot cap was never exceeded.
-> - Every gap between trades is longer than 15 minutes.
-> - Every trade used an 8-point stop, inside your 8 to 10 point plan.
-> - The agent did not check the Nov 4 sequence (loss, loss, win) against the 2-losses-in-a-row rule. The win came after the second loss, so it may be a break.
-> - On Nov 4 at 09:15 you used 0.03 lots for $24 planned risk, above your $20 target. It lost -24 and is marked as following the plan. Please check that this was deliberate.
-> - Of the 7 losses with a planned risk, one ran more than 10% over plan: Nov 5 at 10:10, -22 against -16, probably slippage.
+> - **Daily limits and lot cap:** no day went over 3 trades (limit 5), and every lot was 0.03 or smaller (cap 0.10).
+> - **Cool-down:** every entry after a loss came at least 25 minutes after the previous entry. Exit times aren't logged, so the 15-minute cool-down can't be measured exactly.
+> - **Two-loss limit:** on 11-04 a third trade was entered after two straight losses. It won +34 and is marked "followed plan: yes". Whether that broke your rule is your call.
+> - **Risk per trade:** that same 11-04 trade at 0.03 lots had 24 planned risk, 4 above your 20 USD figure.
+> - **Loss bigger than planned:** on 11-05 a loss of -22 against 16 planned, with no reason in the journal.
 >
-> **Is the small-stop plan cutting the average loss?**
-> The data can't say. The journal doesn't record when the plan began, and every logged trade used an 8-point stop, so there is nothing to compare against. To answer it, give me the plan start date and older trades from a broker export.
+> **Suggestions**
+> 1. Keep the 8-point stop and 0.02 lots. You used them on 14 of 15 trades.
+> 2. Log exit time, target and followed-plan on every row.
+> 3. Decide whether a trade after 2 straight losses is allowed. Your profile says the day stops after 2 in a row.
+> 4. Look at why the 11-05 stop lost 22 against 16 planned. It could be slippage, but the journal doesn't say.
 >
-> **Work on next**
-> 1. Fill the Nov 13 gaps: the duplicate check, the third trade's target, planned risk and followed-plan, and the $1 difference.
-> 2. Keep the 0.02 lot size. If you size up again, write down why.
-> 3. Log every trade, including any from Nov 6 to 12.
+> **Question:** what date did your plan start? Your profile has no start date, so I can't say whether the plan is working on trades since it began. Until then, all 15 trades are pooled.
 >
-> The agent wrote no daily file and edited no journal rows.
+> No journal rows were changed and no trades were placed.

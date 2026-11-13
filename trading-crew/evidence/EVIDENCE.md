@@ -5,8 +5,8 @@ Version 0.1.0, tested 13 to 14 Nov 2026 on macOS with TradingView Desktop and a 
 ## What was run
 | Layer | What | Result |
 |---|---|---|
-| Risk script (`risk-check.py`) | 19 unit tests: limits, streaks, cool-down, timezone day boundary, lot sizing, future-dated rows | all pass; deliberately breaking the script made 3 tests fail, so the tests can fail |
-| Journal review (`journal-review.py`) | 7 tests against numbers worked out by hand | all pass |
+| Risk script (`risk-check.py`) | 23 unit tests: limits, streaks, cool-down, timezone day boundary, lot sizing, future-dated rows | all pass; deliberately breaking the script made 3 tests fail, so the tests can fail |
+| Journal review (`journal-review.py`) | 8 tests against numbers worked out by hand | all pass |
 | Session stats (`session-stats.py`) | 3 tests | all pass |
 | Tool server (`trading-crew-mcp`) | 12 unit tests (pivots, chain checks, call queue, connection errors) | all pass |
 | Tool server, live | 23 checks against a real chart: reads, history, drawing, alert create / edit / delete with read-back, wrong-side refusals, screenshot, and a final check that the account's alerts and drawings are exactly as they were | all pass |
@@ -23,6 +23,9 @@ These are real failures found by running the package. Each was fixed and re-test
 - **The first release zip would not have worked for a buyer.** Its folder layout did not match the paths in the agents, and several agents contained the author's personal rules and file paths. Both fixed; the release builder now checks for personal strings, unfinished placeholders and failing tests, and refuses to build if any is found.
 - **A level was mislabelled with the wrong date** by Scout in one run. The prompt now says to name a date only if it is worked out from candle times.
 - **One timeframe switch left the chart scrolled to the wrong place** when two clients used the chart at once. Documented as a limit (one client at a time) and prevented inside the server by the queue.
+
+- **Marshal could be misled by a date in the conversation** (found while testing the Risk and Journal edition, shared code). It once ran the script with a made-up clock and said GO on a day that was really a STOP. Marshal must now never use `--now`, and the script marks any overridden clock as "NOT the real day". The unaided install test and its documentation fixes were run on that edition, not on this one; this edition's install guide received the same fixes but has not had its own unaided test.
+- **Script rough edges:** negative or zero limits and a zero stop distance are now rejected with a plain message; `journal-review.py` has help text and reports a missing file.
 
 ## Still limited
 - **It is only tested on gold M15 on macOS.** Other instruments need their own point value in the profile.

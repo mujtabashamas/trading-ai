@@ -12,13 +12,24 @@ Copy this file to `trader-profile.md` and fill it in. Marshal and Mentor read `t
 - Entry trigger: <for example candle close, not a touch>
 - Risk per trade: <dollars or percent of the account>
 
-## Daily limits
-- Maximum trades a day: <n>
-- Stop the day at +<dollars>
-- Stop the day at -<dollars>
+## Limits Marshal uses (the one place these numbers live)
+Marshal passes every value in this table to `tools/risk-check.py` as the flag shown. Put plain numbers in the Value column. Replace the values with your own; the ones marked "proposed default" are on until you change them.
 
-## Limits Marshal uses
-List each value here once; Marshal passes them to `tools/risk-check.py`: trades a day, stop at profit, stop at loss, losses in a row that stop the day, cool-down minutes after a loss, risk per trade, lot cap, dollars per point per lot, smallest lot and step, and your timezone offset from UTC.
+| Limit | Flag | Value | Note |
+|---|---|---|---|
+| Trades a day | `--max-trades` | 5 | Your choice |
+| Stop the day at this profit (USD) | `--stop-win` | 200 | Your choice |
+| Stop the day at this loss (USD, a positive number) | `--stop-loss` | 100 | Your choice |
+| Losses in a row that stop the day | `--max-consecutive` | 2 | Proposed default: on until you change it |
+| Cool-down after a loss (minutes) | `--cooldown-min` | 15 | Proposed default: on until you change it |
+| Risk per trade (USD) | `--risk-per-trade` | 20 | Your choice |
+| Lot cap | `--max-lot` | 0.10 | Proposed default: on until you change it |
+| Smallest lot your broker allows | `--min-lot` | 0.01 | Broker |
+| Lot step | `--lot-step` | 0.01 | Broker |
+| USD per point per 1.0 lot | `--point-value` | 100 | Instrument (100 for gold) |
+| Hours to add to UTC for your local time | `--tz-offset` | 0 | UTC+5 is 5, UTC-5 is -5, India is 5.5 |
+
+Journal times are UTC. The tz offset only decides where your trading day starts and ends.
 
 ## Position sizing for your instrument
 - Dollar value of one point per lot: <value>. Lot = dollars at risk / (stop in points x value per point).

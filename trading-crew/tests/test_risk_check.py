@@ -139,6 +139,44 @@ class RiskCheck(unittest.TestCase):
         self.assertEqual(out["consecutive_losses"], 2)
         self.assertEqual(out["state"], "STOP")
 
+    def test_negative_or_zero_limits_are_rejected_with_a_clear_message(self):
+        import io, contextlib
+        for bad in (["--stop-loss", "-60"], ["--stop-win", "0"], ["--stop-points", "0"], ["--max-lot", "-1"], ["--stop-loss", "abc"]):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err), self.assertRaises(SystemExit):
+                rc.parse_args(bad)
+            self.assertIn("must be", err.getvalue(), bad)
+
+    def test_a_positive_loss_limit_is_accepted(self):
+        self.assertEqual(rc.parse_args(["--stop-loss", "60"]).stop_loss, 60.0)
+
+    def test_clock_override_is_marked_and_never_reports_plain_go(self):
+        import io, contextlib, json, sys
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "j.csv"
+            path.write_text(HEADER)
+            old = sys.argv
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc.main(["--journal", str(path), "--now", "2026-11-14T09:00:00"])
+            finally:
+                sys.argv = old
+            out = json.loads(buf.getvalue())
+            self.assertTrue(out["clock_overridden"])
+            self.assertEqual(out["state"], "CAUTION")
+            self.assertIn("NOT the real day", out["reasons"][0])
+
+    def test_real_clock_run_is_not_marked(self):
+        import io, contextlib, json
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "j.csv"
+            path.write_text(HEADER)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc.main(["--journal", str(path)])
+            self.assertNotIn("clock_overridden", json.loads(buf.getvalue()))
+
 
 if __name__ == "__main__":
     unittest.main()

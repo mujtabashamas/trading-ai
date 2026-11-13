@@ -16,11 +16,11 @@ Six agents for Claude Code that run the routine around your trading on a Trading
 ## What makes it different
 - **It cannot place a trade.** The tool server behind it has no tool that clicks, types or runs code in the app, so this is a property of the tools, not only of the instructions.
 - **Alerts are verified.** Every alert is read back after saving; a wrong level is reported, not trusted. A level on the wrong side of price is refused.
-- **Numbers come from tested scripts**, not from the model: the day's limits and lot size (19 tests), the journal review and the session statistics.
+- **Numbers come from tested scripts**, not from the model: the day's limits and lot size (23 tests), the journal review and the session statistics.
 - **It says what it does not know.** No news tool, so no invented news. Every measured result carries its sample size.
 
 ## Get started
-1. Read `trading-crew/guides/INSTALL.md` (about ten minutes).
+1. Read `trading-crew/guides/INSTALL.md` (about 20 to 40 minutes the first time; you need Claude Code, Node, git and TradingView Desktop).
 2. Fill in `trading-crew/profile/trader-profile.md`; `profile/sample-profile.md` is a worked example.
 3. Say: `Scout, top-down on my chart`.
 

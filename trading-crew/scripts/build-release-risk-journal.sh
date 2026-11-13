@@ -22,7 +22,6 @@ cp "$ED"/guides/*.md "$C/guides/"
 cp "$ED"/guides/agents/*.md "$C/guides/agents/"
 cp "$ED"/evidence/*.md "$C/evidence/"
 cp "$ED"/CHANGELOG.md "$ED"/LICENSE-TERMS.md "$ED"/DISCLAIMER.md "$C/"
-cp "$ED"/README.md "$C/README.md"
 cp "$ED"/README.md "$OUT/README.md"
 cp "$ED"/install.sh "$OUT/install.sh"
 head -1 "$HERE/workspace/journal.csv" > "$C/workspace/journal.csv"   # header only, never the rows
@@ -40,8 +39,8 @@ if grep -r -l -E "mcp__|trading-crew-mcp|get_quote|list_fires|chart_health|webho
   grep -r -l -E "mcp__|trading-crew-mcp|get_quote|list_fires|chart_health|webhook" "$OUT" >&2; exit 1
 fi
 # Unfinished placeholders must not ship.
-if [ -z "${ALLOW_PLACEHOLDERS:-}" ] && grep -r -l -E "<!--EXAMPLE-->|placeholder, filled in" "$OUT" >/dev/null 2>&1; then
-  echo "Release check FAILED: unfinished placeholders in:" >&2; grep -r -l -E "<!--EXAMPLE-->|placeholder, filled in" "$OUT" >&2; exit 1
+if [ -z "${ALLOW_PLACEHOLDERS:-}" ] && grep -r -l -E "<!--EXAMPLE-->|placeholder, filled in|DRAFT: have a lawyer review|to be decided by the seller" "$OUT" >/dev/null 2>&1; then
+  echo "Release check FAILED: unfinished placeholders in:" >&2; grep -r -l -E "<!--EXAMPLE-->|placeholder, filled in|DRAFT: have a lawyer review|to be decided by the seller" "$OUT" >&2; exit 1
 fi
 # The release must pass its own tests from inside the package.
 (cd "$C" && python3 -I -m unittest discover -s tests >/dev/null 2>&1) || { echo "Release tests FAILED inside the package. Nothing was zipped." >&2; exit 1; }

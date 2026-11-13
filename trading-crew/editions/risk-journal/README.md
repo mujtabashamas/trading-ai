@@ -10,23 +10,23 @@ Two agents for Claude Code that keep your trading day inside your own rules, fro
 `/desk start`, `/desk check` and `/desk close` run them through the day.
 
 ## Why this exists
-Most trading tools add more signals. The harder part is staying inside your own rules after a loss. This keeps the count for you, says STOP when your own limit is hit, and shows in your own history where the money goes.
+This keeps the count for you, says STOP when your own limit is hit, and shows in your own history where the money goes. There is no evidence that this improves trading results; it is a way to hold yourself to a plan you set when you were calm.
 
 ## What makes it different
 - **It cannot place a trade or touch a chart.** It has no connection to TradingView, a broker or the internet. It reads and writes files here.
-- **Numbers come from tested scripts**, not from the model: the day's limits and lot size (19 tests) and the journal review (7 tests).
+- **Numbers come from tested scripts**, not from the model: the day's limits and lot size (23 tests) and the journal review (8 tests).
 - **It says what it does not know.** A journal with missing trades gives an unreliable state, and Marshal says so. Every review number carries its sample size.
 
 ## Get started
-1. Read `trading-crew/guides/INSTALL.md` (about five minutes; you need Claude Code and Python 3).
+1. Read `trading-crew/guides/INSTALL.md` (about 15 to 30 minutes the first time, mostly filling in your profile; you need Claude Code and Python 3 installed, and a terminal).
 2. Fill in `trading-crew/profile/trader-profile.md`; `profile/sample-profile.md` is a worked example.
 3. Say: `Marshal, where does my day stand?` and `Mentor, log my trade: ...`.
 
 ## Know before you buy
-- **Not financial advice.** It does not find trades, give signals or say what to trade. It checks your plan against your own limits. See `DISCLAIMER.md`.
-- **No results promised.** A tool that keeps you inside your own rules can reduce one common cause of losses. It cannot supply an edge.
+- **Not financial advice.** It does not find trades, give signals or say what to trade. It checks your plan against your own limits. See `trading-crew/DISCLAIMER.md`.
+- **No results promised.** There is no evidence it improves results, and it cannot supply an edge.
 - It is advisory: it cannot stop you trading past a STOP.
 - It needs Claude Code (with its own usage cost) and Python 3.
 - Tested on macOS. Examples use gold; set your instrument's point value in the profile.
 
-Licence terms: `LICENSE-TERMS.md` (draft).
+Licence terms: `trading-crew/LICENSE-TERMS.md`.

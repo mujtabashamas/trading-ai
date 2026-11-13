@@ -39,8 +39,8 @@ if grep -r -n -E "00000000|Vantage|learning/youtube|Source Channel" "$OUT" --inc
 fi
 
 # Unfinished placeholders must not ship.
-if [ -z "${ALLOW_PLACEHOLDERS:-}" ] && grep -r -l -E "<!--EXAMPLE-->|placeholder, filled in" "$OUT" >/dev/null 2>&1; then
-  echo "Release check FAILED: unfinished placeholders in:" >&2; grep -r -l -E "<!--EXAMPLE-->|placeholder, filled in" "$OUT" >&2; exit 1
+if [ -z "${ALLOW_PLACEHOLDERS:-}" ] && grep -r -l -E "<!--EXAMPLE-->|placeholder, filled in|DRAFT: have a lawyer review|to be decided by the seller" "$OUT" >/dev/null 2>&1; then
+  echo "Release check FAILED: unfinished placeholders in:" >&2; grep -r -l -E "<!--EXAMPLE-->|placeholder, filled in|DRAFT: have a lawyer review|to be decided by the seller" "$OUT" >&2; exit 1
 fi
 
 # The release must pass its own tests when run from inside the package.

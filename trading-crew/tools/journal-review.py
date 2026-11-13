@@ -70,7 +70,13 @@ def review(rows):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[1] / "workspace" / "journal.csv")
+    args = sys.argv[1:]
+    if args and args[0] in ("-h", "--help"):
+        print(__doc__)
+        return
+    path = args[0] if args else str(Path(__file__).resolve().parents[1] / "workspace" / "journal.csv")
+    if not Path(path).is_file():
+        sys.exit(f"Cannot find the journal file: {path}")
     r = review(read_rows(path))
     if r["n"] == 0:
         print("No closed trades in the journal yet.")

@@ -47,6 +47,22 @@ class JournalReview(unittest.TestCase):
         self.assertEqual(jr.review([]), {"n": 0})
         self.assertEqual(jr.read_rows("/nonexistent/j.csv"), [])
 
+    def test_help_prints_usage_and_a_missing_file_is_an_error(self):
+        import io, contextlib, sys
+        out = io.StringIO()
+        old = sys.argv
+        try:
+            sys.argv = ["journal-review.py", "--help"]
+            with contextlib.redirect_stdout(out):
+                jr.main()
+            self.assertIn("Usage", out.getvalue())
+            sys.argv = ["journal-review.py", "/nonexistent/journal.csv"]
+            with self.assertRaises(SystemExit) as cm:
+                jr.main()
+            self.assertIn("Cannot find", str(cm.exception))
+        finally:
+            sys.argv = old
+
 
 if __name__ == "__main__":
     unittest.main()

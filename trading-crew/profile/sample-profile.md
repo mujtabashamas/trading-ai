@@ -13,22 +13,24 @@ This is an invented profile used for the examples and tests in this package. Cop
 - Entry trigger: M15 candle close, not a touch.
 - Risk per trade: about $20, stops of 8 to 10 points.
 
-## Daily plan
-- Up to 5 trades a day. Stop the day at +$200. Stop the day at -$100.
-
 ## Limits Marshal uses (the one place these numbers live)
-| Limit | Value | Where it came from |
-|---|---|---|
-| Trades a day (`--max-trades`) | 5 | Set by the trader |
-| Stop the day at profit (`--stop-win`) | 200 | Set by the trader |
-| Stop the day at loss (`--stop-loss`) | 100 | Set by the trader |
-| Losses in a row that stop the day (`--max-consecutive`) | 2 | Set by the trader |
-| Cool-down after a loss in minutes (`--cooldown-min`) | 15 | Set by the trader |
-| Risk per trade in dollars (`--risk-per-trade`) | 20 | Set by the trader |
-| Lot cap (`--max-lot`) | 0.10 | Set by the trader |
-| Dollars per point per 1.0 lot (`--point-value`) | 100 (gold) | Broker contract |
-| Smallest lot and step (`--min-lot`, `--lot-step`) | 0.01, 0.01 | Broker |
-| Trader's day (`--tz-offset`) | 0 | Trader's timezone |
+Marshal passes every value in this table to `tools/risk-check.py` as the flag shown. Put plain numbers in the Value column. Replace the values with your own; the ones marked "proposed default" are on until you change them.
+
+| Limit | Flag | Value | Note |
+|---|---|---|---|
+| Trades a day | `--max-trades` | 5 | Your choice |
+| Stop the day at this profit (USD) | `--stop-win` | 200 | Your choice |
+| Stop the day at this loss (USD, a positive number) | `--stop-loss` | 100 | Your choice |
+| Losses in a row that stop the day | `--max-consecutive` | 2 | Proposed default: on until you change it |
+| Cool-down after a loss (minutes) | `--cooldown-min` | 15 | Proposed default: on until you change it |
+| Risk per trade (USD) | `--risk-per-trade` | 20 | Your choice |
+| Lot cap | `--max-lot` | 0.10 | Proposed default: on until you change it |
+| Smallest lot your broker allows | `--min-lot` | 0.01 | Broker |
+| Lot step | `--lot-step` | 0.01 | Broker |
+| USD per point per 1.0 lot | `--point-value` | 100 | Instrument (100 for gold) |
+| Hours to add to UTC for your local time | `--tz-offset` | 0 | UTC+5 is 5, UTC-5 is -5, India is 5.5 |
+
+Journal times are UTC. The tz offset only decides where your trading day starts and ends.
 
 ## Position sizing for gold
 - 1 lot = $100 per point. Lot = dollars at risk / (stop in points x 100).

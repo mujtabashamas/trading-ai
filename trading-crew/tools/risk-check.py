@@ -18,7 +18,7 @@ Options (all have defaults; the trader profile is the source of the real values)
   --point-value USD       dollars per point per 1.0 lot (default 100, gold)
   --stop-points P         planned stop distance in points; adds a lot suggestion
   --tz-offset H           hours from UTC for the trader's day (default 0)
-  --now ISO               pretend it is this UTC time (for tests), e.g. 2026-11-13T09:00:00
+  --now ISO               TEST ONLY: pretend it is this UTC time. Never use it for a real check; the output is marked as overridden
 
 Journal columns used: date_utc, time_utc, planned_risk_usd, result_usd. A row with an empty
 result_usd is an open trade. Prints one JSON object: state GO / CAUTION / STOP, reasons, numbers.
@@ -33,21 +33,34 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
+def positive(name):
+    """argparse type: a number above zero, with a plain error message (a trader may type -60 for a loss)."""
+    def conv(text):
+        try:
+            v = float(text)
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"{name} must be a number, got {text!r}")
+        if v <= 0:
+            raise argparse.ArgumentTypeError(f"{name} must be above zero (give a loss as a positive number, for example 100), got {text}")
+        return v
+    return conv
+
+
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     root = Path(__file__).resolve().parents[1]
     p.add_argument("--journal", default=str(root / "workspace" / "journal.csv"))
     p.add_argument("--max-trades", type=int, default=5)
-    p.add_argument("--stop-win", type=float, default=200.0)
-    p.add_argument("--stop-loss", type=float, default=100.0)
+    p.add_argument("--stop-win", type=positive("--stop-win"), default=200.0)
+    p.add_argument("--stop-loss", type=positive("--stop-loss"), default=100.0)
     p.add_argument("--max-consecutive", type=int, default=2)
     p.add_argument("--cooldown-min", type=int, default=15)
-    p.add_argument("--risk-per-trade", type=float, default=20.0)
-    p.add_argument("--max-lot", type=float, default=0.10)
-    p.add_argument("--min-lot", type=float, default=0.01)
-    p.add_argument("--lot-step", type=float, default=0.01)
-    p.add_argument("--point-value", type=float, default=100.0)
-    p.add_argument("--stop-points", type=float, default=None)
+    p.add_argument("--risk-per-trade", type=positive("--risk-per-trade"), default=20.0)
+    p.add_argument("--max-lot", type=positive("--max-lot"), default=0.10)
+    p.add_argument("--min-lot", type=positive("--min-lot"), default=0.01)
+    p.add_argument("--lot-step", type=positive("--lot-step"), default=0.01)
+    p.add_argument("--point-value", type=positive("--point-value"), default=100.0)
+    p.add_argument("--stop-points", type=positive("--stop-points"), default=None)
     p.add_argument("--tz-offset", type=float, default=0.0)
     p.add_argument("--now", default=None)
     return p.parse_args(argv)
@@ -163,7 +176,13 @@ def assess(trades, now, a):
 def main(argv=None):
     a = parse_args(argv)
     now = datetime.fromisoformat(a.now).replace(tzinfo=timezone.utc) if a.now else datetime.now(timezone.utc)
-    print(json.dumps(assess(read_trades(a.journal, a.tz_offset), now, a), indent=2))
+    out = assess(read_trades(a.journal, a.tz_offset), now, a)
+    if a.now:  # --now is for tests only: never let an overridden clock look like a real answer
+        out["clock_overridden"] = True
+        out["reasons"].insert(0, "The clock was overridden with --now (test mode). This is NOT the real day. Re-run without --now.")
+        if out["state"] == "GO":
+            out["state"] = "CAUTION"
+    print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":
