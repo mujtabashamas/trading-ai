@@ -1,11 +1,19 @@
-# Licence terms (DRAFT: have a lawyer review before selling)
+# Licence (MIT)
 
-This is a plain-language draft, not a legal document.
+Copyright (c) 2026 the author
 
-- **What you get:** a licence to use the Trading Desk Crew package (agents, command, tools, guides) for your own trading, on your own machines.
-- **One person.** One purchase covers one person. Do not share the files or resell them.
-- **Your data stays yours.** Your profile, journal and notes are yours.
-- **The MCP server** (`trading-crew-mcp`) is a separate open-source project under the MIT licence; its own licence file applies to it.
-- **No warranty, no advice.** See `DISCLAIMER.md`.
-- **Updates:** you may re-download newer versions from where you bought the package. Updates are not promised for a set period.
-- **Refunds:** no refunds after download. The files are delivered immediately, so a purchase is final once you download them. This does not limit any right you have under consumer law that cannot be excluded where you live (for example a legal guarantee that goods are as described and work properly). If a file is corrupt or does not open, contact the seller and it will be replaced.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+See also `DISCLAIMER.md`: this is not financial advice and no results are promised.
