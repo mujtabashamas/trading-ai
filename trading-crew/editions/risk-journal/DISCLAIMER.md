@@ -1,6 +1,6 @@
 # Disclaimer
 
-**Not financial advice.** The Risk and Journal Desk is software that helps you keep a trade journal and hold yourself to limits you set. It does not give investment advice, recommendations or signals, and it does not place or manage trades. Every trade decision is yours. Trading leveraged products can lose more than you expect, quickly.
+**Not financial advice.** The Trading Desk Crew: Risk & Journal is software that helps you keep a trade journal and hold yourself to limits you set. It does not give investment advice, recommendations or signals, and it does not place or manage trades. Every trade decision is yours. Trading leveraged products can lose more than you expect, quickly.
 
 **No claims of results.** Nothing in this package, its examples or its documentation promises or suggests profit. Examples use invented numbers only to show how the tools work. Measured results describe a small sample and are not proof of cause or of future results.
 

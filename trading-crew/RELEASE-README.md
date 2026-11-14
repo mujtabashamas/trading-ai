@@ -1,4 +1,4 @@
-# Trading Desk Crew
+# Trading Desk Crew: Desktop Edition
 
 Six agents for Claude Code that run the routine around your trading on a TradingView chart: lines, alerts, risk limits, review and measurement. **They never place a trade.** You decide and you click.
 

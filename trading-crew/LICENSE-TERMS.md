@@ -8,4 +8,4 @@ This is a plain-language draft, not a legal document.
 - **The MCP server** (`trading-crew-mcp`) is a separate open-source project under the MIT licence; its own licence file applies to it.
 - **No warranty, no advice.** See `DISCLAIMER.md`.
 - **Updates:** you may re-download newer versions from where you bought the package. Updates are not promised for a set period.
-- **Refunds:** to be decided by the seller before launch.
+- **Refunds:** no refunds after download. The files are delivered immediately, so a purchase is final once you download them. This does not limit any right you have under consumer law that cannot be excluded where you live (for example a legal guarantee that goods are as described and work properly). If a file is corrupt or does not open, contact the seller and it will be replaced.

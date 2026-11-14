@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Build the Risk and Journal Desk release: Marshal + Mentor only, with no TradingView or network connection.
+# Build the Trading Desk Crew: Risk & Journal release: Marshal + Mentor only, with no TradingView or network connection.
 # Usage: trading-crew/scripts/build-release-risk-journal.sh
-# Output: dist/risk-journal-desk-<version>.zip
+# Output: dist/trading-desk-crew-risk-journal-<version>.zip
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ED="$HERE/editions/risk-journal"
 VERSION="$(cat "$ED/VERSION" 2>/dev/null || echo 0.1.0)"
-OUT="$HERE/../dist/risk-journal-desk-$VERSION"
+OUT="$HERE/../dist/trading-desk-crew-risk-journal-$VERSION"
 
 rm -rf "$OUT"
 C="$OUT/trading-crew"
@@ -46,5 +46,5 @@ fi
 (cd "$C" && python3 -I -m unittest discover -s tests >/dev/null 2>&1) || { echo "Release tests FAILED inside the package. Nothing was zipped." >&2; exit 1; }
 
 find "$OUT" -name __pycache__ -type d -prune -exec rm -rf {} +
-(cd "$OUT/.." && rm -f "risk-journal-desk-$VERSION.zip" && zip -q -r "risk-journal-desk-$VERSION.zip" "risk-journal-desk-$VERSION")
-echo "Built dist/risk-journal-desk-$VERSION.zip"
+(cd "$OUT/.." && rm -f "trading-desk-crew-risk-journal-$VERSION.zip" && zip -q -r "trading-desk-crew-risk-journal-$VERSION.zip" "trading-desk-crew-risk-journal-$VERSION")
+echo "Built dist/trading-desk-crew-risk-journal-$VERSION.zip"

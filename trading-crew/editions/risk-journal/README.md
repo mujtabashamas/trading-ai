@@ -1,4 +1,4 @@
-# Risk and Journal Desk
+# Trading Desk Crew: Risk & Journal
 
 Two agents for Claude Code that keep your trading day inside your own rules, from your own trade journal. **They never touch a chart, a broker or a trade.** They only read and write files in this folder. You decide and you click.
 

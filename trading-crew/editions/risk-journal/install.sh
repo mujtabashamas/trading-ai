@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the Risk and Journal Desk: copy the agents and the /desk command into .claude/ and create your profile.
+# Install the Trading Desk Crew: Risk & Journal: copy the agents and the /desk command into .claude/ and create your profile.
 # Usage: ./install.sh      (run from the folder you will start Claude Code in)
 set -euo pipefail
 

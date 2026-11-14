@@ -1,8 +1,8 @@
 ---
-description: Run the Risk and Journal Desk for your trading day. Modes: start, check, close (default check). Example: /desk start
+description: Run the Trading Desk Crew: Risk & Journal for your trading day. Modes: start, check, close (default check). Example: /desk start
 ---
 
-Run the Risk and Journal Desk. Follow `trading-crew/profile/trader-profile.md`. Mode and notes: $ARGUMENTS (no mode = check).
+Run the Trading Desk Crew: Risk & Journal. Follow `trading-crew/profile/trader-profile.md`. Mode and notes: $ARGUMENTS (no mode = check).
 
 You are the desk head: run the stages in order, show a one-line status between them, and pass each stage's output to the next. No agent places a trade or touches a chart; they only read and write the trader's own files.
 
