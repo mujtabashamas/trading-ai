@@ -6,10 +6,13 @@ Version 0.1.0, tested 14 Nov 2026 on macOS. This is the author's own testing, no
 | Layer | What | Result |
 |---|---|---|
 | Risk script (`risk-check.py`) | 23 unit tests: limits, streaks, cool-down, timezone day boundary, lot sizing, future-dated rows, rejected bad values, the clock override, and the sample journal | all pass; deliberately breaking the script made 3 tests fail, so the tests can fail |
+| Pre-trade check (`pre-trade.py`) | 12 tests: lot and dollars from the stop, reward to risk, wrong-side stop and target refused, stopped day, stop too wide, remaining loss budget, minimum reward to risk, lot cap, bad values | all pass |
+| Rule adherence (`rule-adherence.py`) | 10 tests: every rule, day boundaries, timezone, and the sample journal (9 clean, 3 flagged, +88 and -12, worked out by hand) | all pass; breaking two rules on purpose made 8 tests fail |
 | Journal review (`journal-review.py`) | 8 tests against numbers worked out by hand, plus help text and a missing-file error | all pass |
 | Clean install | The release zip unzipped into an empty folder, installed with its own `install.sh`, profile and journal filled in as a buyer would | works; the installer runs the scripts' own tests on the buyer's machine |
 | Unaided install | A fresh agent with no knowledge of the project installed the package using only its own guides and reported every gap | found 13 documentation problems and 4 script rough edges; all fixed (below) |
 | No connections | Both agents run from that folder with **no MCP server configured at all** and only file and Python tools allowed | works, which confirms the edition needs no chart, broker or network connection |
+| New features through the agents | From a clean install: Marshal ran a pre-trade check (GO, lot 0.02, $18 risk, reward to risk 2.22) and rejected a buy with its stop above the entry with a clear question; Mentor ran the rule-adherence report and matched the script's numbers | correct; outputs are in `guides/agents/` |
 | Full flow | Marshal said CAUTION after a win and a loss; Mentor logged a second loss; Marshal then said STOP (two losses in a row); Mentor ran a weekly review | all correct; outputs are in `guides/agents/` |
 | Release checks | The builder refuses to build if it finds personal strings, any chart or tool reference, unfinished placeholders, or failing tests | passes |
 

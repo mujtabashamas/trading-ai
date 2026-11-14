@@ -11,6 +11,7 @@ Logs your trades into the journal, writes the end-of-day note against your limit
 ## What to say
 - `Mentor, log my trade: sold 0.02 at 3912, stopped at 3921 for -18`
 - `Mentor, weekly review`
+- `Mentor, rule adherence`
 
 ## Limits
 - It records only what you tell it or what broker exports show.
@@ -48,3 +49,43 @@ Logs your trades into the journal, writes the end-of-day note against your limit
 > 2. Log the alert id on every entry.
 >
 > No trades were placed or changed.
+
+> **Rule-adherence report** on the sample journal (invented trades). Edits: file paths removed, and notes about the conversation's date and a tool permission in the test setup (test artifacts) removed; nothing else changed.
+
+> **Rule adherence report: 12 closed trades, 2026-11-02 to 2026-11-05 (4 trading days)**
+>
+> The profile says it is an invented example, so the journal and the profile may not belong to the same trader. The mentor scored the journal against the profile's limits anyway, because that is the only limits table present.
+>
+> | Rule | Limit | Result |
+> |---|---|---|
+> | Trades a day | 5 | No breaches (most in a day was 3) |
+> | Daily loss stop | $100 | No breaches (worst day -$6) |
+> | Daily profit stop | $200 | No breaches (best day +$44) |
+> | Losses in a row | 2 | 1 breach |
+> | Cool-down after a loss | 15 min | No breaches (the three trades that followed a loss came 25, 30 and 30 minutes later; approximate, since the journal holds one time per trade) |
+> | Risk per trade | $20, 10% tolerance | 1 breach |
+> | Lot cap | 0.10 | No breaches |
+> | Lot size per stop | $20 / (stop points × 100) | 11 of 12 trades used 0.02; the 0.03 trade is the one that breached the risk rule |
+> | Loss bigger than planned | over 10% | 1 of 6 losses |
+>
+> **Violations**
+> - **11-04 09:15, Sell, 0.03 lots, 8-point stop:** planned risk was $24 against a $22 limit. It lost $24.
+> - **11-04 12:30, Sell, 0.02 lots:** taken after two losses in a row (07:45 and 09:15), and the limit is 2. It won $34.
+> - **11-05 10:10, Buy, 0.02 lots:** it lost $22 against $16 planned, which is 37.5% over. The journal doesn't say why.
+>
+> **Totals**
+> - 9 of 12 trades (75%) followed every rule and netted +$88.
+> - The 3 flagged trades netted -$12. That sample is too small to prove anything.
+> - The journal overall is +$76, with 6 wins and 6 losses (50% win rate).
+> - The `followed_plan` column says "yes" on all 12 rows, including the 3 flagged ones. The mentor did not edit it.
+>
+> **Suggestions**
+> - All three flags are about size or sequence, not overtrading.
+> - On 11-04 the 0.03 lot came right after a stop-out. Check whether that was deliberate, and run the lot calculation before sizing up. At 8 points it returns 0.02. Alternatively, change the risk limit in the profile if $24 is acceptable.
+> - For the 11-05 10:10 loss, tell the mentor what happened (slippage, a wider fill, a typo) and it will record it.
+>
+> **Open questions**
+> - Is "yes" in `followed_plan` correct on the flagged rows?
+> - When did the plan start? Without that date, the mentor didn't assess whether the plan is working.
+>
+> Files are in `trading-crew/`: `workspace/journal.csv` and `profile/trader-profile.md`.

@@ -4,8 +4,8 @@ Two agents for Claude Code that keep your trading day inside your own rules, fro
 
 | Agent | Job |
 |---|---|
-| **Marshal** | Holds your day to your own limits: trades a day, stop at profit, stop at loss, losses in a row, cool-down after a loss, risk per trade, lot cap. Says GO, CAUTION or STOP, and gives the lot for a stop distance |
-| **Mentor** | Logs your trades, writes the day note, and reviews your history: win rate, average win and loss, results by lot size and by day, the trade after a loss versus after a win, and losses bigger than planned |
+| **Marshal** | Holds your day to your own limits: trades a day, stop at profit, stop at loss, losses in a row, cool-down after a loss, risk per trade, lot cap. Says GO, CAUTION or STOP, gives the lot for a stop distance, and runs a **pre-trade check** on an entry, stop and target you type (numbers only, no chart) |
+| **Mentor** | Logs your trades, writes the day note, and reviews your history: win rate, average win and loss, results by lot size and by day, the trade after a loss versus after a win, losses bigger than planned, and a **rule-adherence report** showing which trades broke your own limits and what they cost |
 
 `/desk start`, `/desk check` and `/desk close` run them through the day.
 
