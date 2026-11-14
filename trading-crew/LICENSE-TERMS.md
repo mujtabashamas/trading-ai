@@ -16,4 +16,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+The bundled tool server in `trading-crew-mcp/` has its own MIT licence file.
+
 See also `DISCLAIMER.md`: this is not financial advice and no results are promised.

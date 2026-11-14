@@ -24,6 +24,15 @@ cp "$HERE"/CHANGELOG.md "$HERE"/LICENSE-TERMS.md "$HERE"/DISCLAIMER.md "$C/"
 cp "$HERE"/RELEASE-README.md "$C/README.md"
 cp "$HERE"/RELEASE-README.md "$OUT/README.md"
 cp "$HERE"/install.sh "$OUT/install.sh"
+
+# Bundle the tool server, so the release is one self-contained zip (no GitHub download, no git needed).
+MCP_SRC="${MCP_SRC:-$HERE/../../trading-crew-mcp}"
+[ -f "$MCP_SRC/src/server.js" ] || { echo "Cannot find the tool server source at $MCP_SRC (set MCP_SRC)" >&2; exit 1; }
+if [ -n "$(git -C "$MCP_SRC" status --porcelain 2>/dev/null)" ]; then echo "The tool server repo has uncommitted changes; commit them before building a release." >&2; exit 1; fi
+mkdir -p "$OUT/trading-crew-mcp"
+rsync -a --exclude node_modules --exclude .git --exclude 'screenshots' "$MCP_SRC"/ "$OUT/trading-crew-mcp/"
+git -C "$MCP_SRC" rev-parse HEAD > "$OUT/trading-crew-mcp/BUNDLED_FROM_COMMIT"
+for f in $(find "$OUT/trading-crew-mcp/src" -name '*.js'); do node --check "$f" || { echo "Syntax error in bundled $f" >&2; exit 1; }; done
 [ -f "$HERE/VERSION" ] && cp "$HERE/VERSION" "$C/"
 head -1 "$HERE/workspace/journal.csv" > "$C/workspace/journal.csv"   # header only, never the rows
 cp "$HERE"/workspace/sample-journal.csv "$C/workspace/"

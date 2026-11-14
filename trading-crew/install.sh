@@ -10,12 +10,15 @@ if [ -d "$HERE/trading-crew/agents" ]; then      # release layout: install.sh si
 else                                              # dev layout: install.sh sits inside trading-crew/
   REPO="$(cd "$HERE/.." && pwd)"; CREW="$HERE"
 fi
-MCP="${1:-$HOME/trading-crew-mcp}"
+if [ -n "${1:-}" ]; then MCP="$1"
+elif [ -d "$HERE/trading-crew-mcp" ]; then MCP="$HERE/trading-crew-mcp"      # bundled in the release zip
+else MCP="$HOME/trading-crew-mcp"; fi
 
 command -v node >/dev/null || { echo "Node 18+ is required (https://nodejs.org)" >&2; exit 1; }
 command -v claude >/dev/null || { echo "The Claude Code CLI is required" >&2; exit 1; }
 
 if [ ! -d "$MCP" ]; then
+  command -v git >/dev/null || { echo "git is needed to download the tool server (it is not bundled in this folder)" >&2; exit 1; }
   echo "Getting trading-crew-mcp into $MCP ..."
   git clone https://github.com/your-username/trading-crew-mcp "$MCP"
 fi

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (first release candidate)
+- One self-contained zip: the tool server is bundled, so installing needs no git and no GitHub download.
 - Pre-trade check and rule-adherence report added to Marshal and Mentor (numbers only, tested).
 - Six agents: Scout (chart lines), Sentinel (alerts), Marshal (day-level risk), Warden (trade review), Mentor (journal and review), Quant (measurement).
 - `/crew` desk-head command with morning, check, close and full modes.

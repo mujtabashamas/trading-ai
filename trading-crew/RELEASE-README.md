@@ -1,4 +1,4 @@
-# Trading Desk Crew: Desktop Edition
+# Trading Desk Crew
 
 Six agents for Claude Code that run the routine around your trading on a TradingView chart: lines, alerts, risk limits, review and measurement. **They never place a trade.** You decide and you click.
 
@@ -20,7 +20,7 @@ Six agents for Claude Code that run the routine around your trading on a Trading
 - **It says what it does not know.** No news tool, so no invented news. Every measured result carries its sample size.
 
 ## Get started
-1. Read `trading-crew/guides/INSTALL.md` (about 20 to 40 minutes the first time; you need Claude Code, Node, git and TradingView Desktop).
+1. Read `trading-crew/guides/INSTALL.md` (about 20 to 40 minutes the first time; you need Claude Code, Node and TradingView Desktop).
 2. Fill in `trading-crew/profile/trader-profile.md`; `profile/sample-profile.md` is a worked example.
 3. Say: `Scout, top-down on my chart`.
 
@@ -32,4 +32,4 @@ Also in the box: `guides/CHEAT-SHEET.md`, `guides/FAQ.md`, a guide per agent wit
 - It needs Claude Code (with its own usage cost), Node 18+, and TradingView Desktop. It can break when TradingView updates.
 - Tested on macOS with a gold chart. Other instruments need your own point value in the profile.
 
-Licence terms: `LICENSE-TERMS.md` (draft). The tool server is open source (MIT): https://github.com/your-username/trading-crew-mcp
+Licence: MIT, see `trading-crew/LICENSE-TERMS.md`. The tool server is bundled in `trading-crew-mcp/` and is open source (MIT): https://github.com/your-username/trading-crew-mcp
