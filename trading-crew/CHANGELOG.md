@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (first release candidate)
+- Lot gate in Marshal: give it the lot you plan to use and it says STOP when the lot is above the cap or risks more than your one-trade limit. Good-day rule: after a day that made a set amount, the next day's lot cap is halved.
+- Money register (`tools/register.py`): records equity, deposits, money taken out to use and money set aside for a goal fund; says what to sweep out of the account each week and how far the goal fund is. It moves no money.
 - One self-contained zip: the tool server is bundled, so installing needs no git and no GitHub download.
 - Pre-trade check and rule-adherence report added to Marshal and Mentor (numbers only, tested).
 - Six agents: Scout (chart lines), Sentinel (alerts), Marshal (day-level risk), Warden (trade review), Mentor (journal and review), Quant (measurement).

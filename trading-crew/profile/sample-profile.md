@@ -28,9 +28,22 @@ Marshal passes every value in this table to `tools/risk-check.py` as the flag sh
 | Smallest lot your broker allows | `--min-lot` | 0.01 | Broker |
 | Lot step | `--lot-step` | 0.01 | Broker |
 | USD per point per 1.0 lot | `--point-value` | 100 | Instrument (100 for gold) |
+| Hardest risk for one trade (USD), used by the lot gate | `--max-trade-risk` | 35 | A lot that risks more than this is a STOP. Set your own number |
+| After a day that made this much (USD), halve the lot cap next day | `--half-after-win` | 200 | Set your own number, or 0 to switch the rule off |
 | Hours to add to UTC for your local time | `--tz-offset` | 0 | UTC+5 is 5, UTC-5 is -5, India is 5.5 |
 
 Journal times are UTC. The tz offset only decides where your trading day starts and ends.
+
+## Money register (read by Marshal at the close of the day)
+The trading account keeps a base. Profit above it is swept out each week: a share to use, the rest to your goal fund. Marshal reads `trading-crew/workspace/register.csv` with `tools/register.py status` and passes these values.
+
+| Setting | Flag | Value | Note |
+|---|---|---|---|
+| Amount that stays in the trading account (USD) | `--base` | 1000 | Set your own number |
+| Share of swept profit you may use (percent) | `--spend-pct` | 30 | Set your own number; the rest goes to the goal |
+| Goal fund (USD) | `--goal` | 100000 | Set your own number |
+
+Record equity, money in and money out with `python3 -I trading-crew/tools/register.py add --kind equity|deposit|spend|goal --amount <USD>`.
 
 ## Position sizing for gold
 - 1 lot = $100 per point. Lot = dollars at risk / (stop in points x 100).
