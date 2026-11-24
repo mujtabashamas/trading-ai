@@ -2,7 +2,7 @@ import warnings; warnings.filterwarnings('ignore')
 import json, datetime as dt, statistics as st, collections
 D="/home/dev/acme/trading-ai/trading-crew/workspace/data/"
 bars={}
-for f in ["xauusd-m15.json","gold-m15-6wk.json"]:
+for f in ["xauusd-m15.json","gold-m15-6wk.json","gold-m15-24nov.json"]:
     for b in json.load(open(D+f)): bars[b["time"]]=b
 B=[bars[t] for t in sorted(bars)]
 print("bars",len(B), dt.datetime.utcfromtimestamp(B[0]["time"]), dt.datetime.utcfromtimestamp(B[-1]["time"]))
