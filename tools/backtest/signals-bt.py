@@ -1,11 +1,12 @@
+import warnings; warnings.filterwarnings('ignore')
 import json, datetime as dt, statistics as st, collections
 D="/home/dev/acme/trading-ai/trading-crew/workspace/data/"
 bars={}
 for f in ["xauusd-m15.json","gold-m15-6wk.json"]:
     for b in json.load(open(D+f)): bars[b["time"]]=b
 B=[bars[t] for t in sorted(bars)]
-print("bars",len(B), dt.datetime.fromtimestamp(B[0]["time"]), dt.datetime.utcfromtimestamp(B[-1]["time"]), dt.timezone.utc).replace(tzinfo=None)
-def utc(b): return dt.datetime.fromtimestamp(b["time"], dt.timezone.utc).replace(tzinfo=None)
+print("bars",len(B), dt.datetime.utcfromtimestamp(B[0]["time"]), dt.datetime.utcfromtimestamp(B[-1]["time"]))
+def utc(b): return dt.datetime.utcfromtimestamp(b["time"])
 # previous UTC-day high/low
 day={}
 for b in B:
