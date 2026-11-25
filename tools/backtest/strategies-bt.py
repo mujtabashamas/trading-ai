@@ -14,6 +14,7 @@ B = [bars[t] for t in sorted(bars)]
 T = [dt.datetime.fromtimestamp(b['time'], dt.UTC) for b in B]
 print('bars', len(B), T[0].date(), T[-1].strftime('%Y-%m-%d %H:%M'))
 
+START = dt.datetime.fromisoformat(sys.argv[1]).replace(tzinfo=dt.UTC) if len(sys.argv) > 1 else None
 COST = 0.35   # points per trade (spread)
 HOLD = 32     # bars before timeout
 
@@ -90,7 +91,7 @@ def stats(rows, label):
 
 for kind in ('breakdown', 'sweep'):
     print('\n=====', kind.upper(), '=====')
-    S = list(signals(kind))
+    S = [x for x in signals(kind) if START is None or T[x[0]] >= START]
     sets = {
         'all hours': lambda s: True,
         'in windows (NY+Tokyo)': lambda s: window(T[s[0]]) != 'other',
@@ -102,7 +103,7 @@ for kind in ('breakdown', 'sweep'):
         stats([trade(i, d, st) for i, d, st, _ in sel], kind + ' | ' + name)
         stats([trade(i, -d, st) for i, d, st, _ in sel], 'MIRROR ' + kind + ' | ' + name)
     # first vs second half
-    half = len(B) // 2
+    half = (S[len(S)//2][0] if S else 0)
     a = [s for s in S if s[0] < half]; b = [s for s in S if s[0] >= half]
     stats([trade(i, d, st) for i, d, st, _ in a], kind + ' | first half')
     stats([trade(i, d, st) for i, d, st, _ in b], kind + ' | second half')
