@@ -6,6 +6,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 set -a; . "$ROOT/.env"; set +a
+# Kill switch: DISCORD_PUSH=off in .env stops every post (turned OFF on 25 Nov 2026 at the trader's request).
+if [ "${DISCORD_PUSH:-on}" = "off" ]; then echo "Discord pushes are OFF (DISCORD_PUSH=off in .env); nothing sent"; exit 0; fi
 case "${1:-}" in
   alerts) URL="${DISCORD_GOLD_WEBHOOK:-}";;
   analysis) URL="${DISCORD_GOLD_ANALYSIS_WEBHOOK:-}";;
